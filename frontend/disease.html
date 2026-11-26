@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>질병 관리 - 식물 관리</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div class="app">
+    <header class="appbar">
+      <a class="back" href="index.html" aria-label="뒤로"><img src="assets/icons/back.svg" width="20" height="20" alt=""></a>
+      <h1 id="title" class="title">질병 기록</h1>
+      <span class="slot"></span>
+    </header>
+
+    <main class="body">
+      <!-- 질병 기록 / 질병 이력 / AI 상태 진단 -->
+      <div class="subnav" role="tablist">
+        <button class="seg" data-view="record" role="tab">질병 기록</button>
+        <button class="seg" data-view="history" role="tab">질병 이력</button>
+        <button class="seg" data-view="ai" role="tab">AI 진단</button>
+      </div>
+      <div id="view" style="display:flex;flex-direction:column;gap:22px"></div>
+    </main>
+    <nav id="tabbar" data-active="disease"></nav>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/disease.js"></script>
+</body>
+</html>

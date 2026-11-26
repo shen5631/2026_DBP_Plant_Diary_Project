@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="200" height="220" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="illustration">
+<path id="Vector" d="M100 218C130.928 218 156 215.314 156 212C156 208.686 130.928 206 100 206C69.0721 206 44 208.686 44 212C44 215.314 69.0721 218 100 218Z" fill="#2B3A33" fill-opacity="0.1"/>
+<path id="Vector_2" d="M100 134C100 124 101 116 100 108" stroke-width="4" stroke-linecap="round" stroke="#3F7D47"/>
+<g id="Group">
+<path id="Vector_3" d="M100 110C90.9553 112.456 81.7644 106.753 79.3574 95.5459C90.7121 93.9745 99.2148 100.661 100 110Z" fill="#9BCB7F" stroke-width="1.56" stroke-linejoin="round" stroke="#2B3A33"/>
+<path id="Vector_4" d="M96.5596 107.591L85.2553 99.6756" stroke-width="0.96" stroke-linecap="round" stroke="#2B3A33" stroke-opacity="0.45"/>
+</g>
+<g id="Group_2">
+<path id="Vector_5" d="M100 110C100.785 100.661 109.288 93.9745 120.643 95.5459C118.236 106.753 109.045 112.456 100 110Z" fill="#9BCB7F" stroke-width="1.56" stroke-linejoin="round" stroke="#2B3A33"/>
+<path id="Vector_6" d="M103.44 107.591L114.745 99.6756" stroke-width="0.96" stroke-linecap="round" stroke="#2B3A33" stroke-opacity="0.45"/>
+</g>
+<path id="Vector_7" d="M138 90V102M132 96H144" stroke-width="3" stroke-linecap="round" stroke="#F2BE3C"/>
+<path id="Vector_8" d="M62 102V114M56 108H68" stroke-width="3" stroke-linecap="round" stroke="#F2BE3C"/>
+<path id="Vector_9" d="M58 146H142L132 203C131.333 207.667 128.667 210 124 210H76C71.3333 210 68.6667 207.667 68 203L58 146Z" fill="#E07A4F" stroke-width="3" stroke-linejoin="round" stroke="#2B3A33"/>
+<path id="Vector_10" d="M142 132H58C53.5817 132 50 135.582 50 140V144C50 148.418 53.5817 152 58 152H142C146.418 152 150 148.418 150 144V140C150 135.582 146.418 132 142 132Z" fill="#EE9467" stroke-width="3" stroke="#2B3A33"/>
+<path id="Vector_11" d="M86 178C88.2091 178 90 176.209 90 174C90 171.791 88.2091 170 86 170C83.7909 170 82 171.791 82 174C82 176.209 83.7909 178 86 178Z" fill="#2B3A33"/>
+<path id="Vector_12" d="M114 178C116.209 178 118 176.209 118 174C118 171.791 116.209 170 114 170C111.791 170 110 171.791 110 174C110 176.209 111.791 178 114 178Z" fill="#2B3A33"/>
+<path id="Vector_13" d="M93 182C97.6667 186.667 102.333 186.667 107 182" stroke-width="3" stroke-linecap="round" stroke="#2B3A33"/>
+<path id="Vector_14" d="M75 187.5C78.3137 187.5 81 185.933 81 184C81 182.067 78.3137 180.5 75 180.5C71.6863 180.5 69 182.067 69 184C69 185.933 71.6863 187.5 75 187.5Z" fill="#F2A7A0"/>
+<path id="Vector_15" d="M125 187.5C128.314 187.5 131 185.933 131 184C131 182.067 128.314 180.5 125 180.5C121.686 180.5 119 182.067 119 184C119 185.933 121.686 187.5 125 187.5Z" fill="#F2A7A0"/>
+</g>
+</svg>

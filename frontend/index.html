@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>내 정원 - 식물 관리</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <main class="body gap-28">
+      <h1 class="page-title">내 정원</h1>
+
+      <!-- 식물 선택 -->
+      <div id="switcher" class="switcher"></div>
+
+      <!-- 선택한 식물 -->
+      <section id="hero" class="card hero" title="눌러서 식물 상세 보기"></section>
+
+      <!-- 요약 -->
+      <div id="stats" class="stats"></div>
+
+      <!-- 목마른 친구들 -->
+      <section class="section">
+        <div class="section-title center">
+          <h2>목마른 친구들</h2>
+          <span id="thirsty-count" class="count">0</span>
+        </div>
+        <div id="thirsty-list" class="thirsty-list"></div>
+      </section>
+    </main>
+    <nav id="tabbar" data-active="garden"></nav>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/garden.js"></script>
+</body>
+</html>

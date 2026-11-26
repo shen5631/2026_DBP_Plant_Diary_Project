@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>관리 기록 - 식물 관리</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div class="app">
+    <header class="appbar">
+      <a class="back" href="index.html" aria-label="뒤로"><img src="assets/icons/back.svg" width="20" height="20" alt=""></a>
+      <h1 id="title" class="title">물주기 기록</h1>
+      <span class="slot"></span>
+    </header>
+
+    <main class="body">
+      <!-- 물주기 기록 / 기록 이력 / 위치 관리 -->
+      <div class="subnav" role="tablist">
+        <button class="seg" data-view="water" role="tab">물주기 기록</button>
+        <button class="seg" data-view="history" role="tab">기록 이력</button>
+        <button class="seg" data-view="location" role="tab">위치 관리</button>
+      </div>
+      <div id="view" style="display:flex;flex-direction:column;gap:22px"></div>
+    </main>
+    <nav id="tabbar" data-active="care"></nav>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/care.js"></script>
+</body>
+</html>

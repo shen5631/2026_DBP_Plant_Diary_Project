@@ -1,0 +1,423 @@
+/* =========================================================
+   식물 관리 앱 - 공통 스타일 (Figma 디자인 토큰 기준)
+   ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap");
+
+:root {
+  /* 색상 토큰 */
+  --bg-cream: #fbf6ec;
+  --bg-paper: #ffffff;
+  --ink-main: #2b3a33;
+  --ink-soft: #7a857e;
+  --ink-line: #ede4d3;
+  --sun-soft: #fdf1cc;
+  --sun-main: #f2be3c;
+  --leaf-main: #5fa463;
+  --leaf-soft: #dcefd5;
+  --clay-main: #e07a4f;
+  --clay-soft: #fbe3d6;
+  --sky-soft: #ddeffa;
+  --sky-main: #4fa3db;
+  --berry-soft: #ece6f8;
+  --berry-main: #8e7cc3;
+  --scene-bg: #f3f8f2;
+
+  --font: "Noto Sans KR", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-title: "Jua", "Noto Sans KR", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font);
+  color: var(--ink-main);
+  background: #efe8d9;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+input, textarea, select { font: inherit; color: inherit; }
+.hidden { display: none !important; }
+
+/* 앱 프레임: 모바일 폭(390px 기준)으로 가운데 정렬 */
+.app {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--bg-cream);
+  padding-bottom: 84px;               /* 하단 탭바 높이 */
+  box-shadow: 0 0 40px rgba(43, 58, 51, 0.08);
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 8px 20px 28px;
+  min-height: 660px;
+}
+.body.gap-28 { gap: 28px; padding-top: 4px; }
+
+/* ---------- 상단 앱바 ---------- */
+.appbar {
+  display: flex; align-items: center; gap: 8px;
+  height: 56px; padding: 0 16px;
+  margin-top: 8px;
+}
+.appbar .back {
+  display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; flex-shrink: 0;
+  background: var(--bg-paper);
+  border: 1.5px solid var(--ink-main);
+  border-radius: 20px;
+}
+.appbar .title {
+  flex: 1; text-align: center;
+  font-family: var(--font-title); font-size: 19px; line-height: 1.3;
+}
+.appbar .slot { width: 40px; height: 40px; flex-shrink: 0; }
+
+/* 메인 상단 타이틀 */
+.page-title { padding-top: 6px; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.page-title.with-sub { display: flex; flex-direction: column; }
+.page-title .kicker { font-size: 14px; font-weight: 500; line-height: 1.2; color: var(--ink-soft); }
+
+/* ---------- 하단 탭바 ---------- */
+.tabbar {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 430px; height: 84px; z-index: 20;
+  display: flex; align-items: flex-start;
+  padding: 10px 8px 26px;
+  background: var(--bg-paper);
+  border-top: 1.5px solid var(--ink-line);
+}
+.tab {
+  flex: 1; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  font-size: 12px; font-weight: 400; line-height: 1.45; color: var(--ink-soft);
+  white-space: nowrap;
+}
+.tab .tab-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 48px; height: 30px; border-radius: 14px;
+  border: 1.5px solid transparent;
+}
+.tab.active { font-size: 11px; font-weight: 700; line-height: 1.3; color: var(--ink-main); }
+.tab.active .tab-icon { background: var(--sun-soft); border-color: var(--ink-main); }
+
+/* ---------- 섹션 제목 ---------- */
+.section { display: flex; flex-direction: column; gap: 10px; }
+.section-title { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.section-title.center { align-items: center; }
+.section-title h2 { font-size: 19px; font-weight: 700; line-height: 1.3; }
+.section-title .sub { font-size: 14px; font-weight: 500; line-height: 1.2; color: var(--ink-soft); }
+.section-title .count {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 11px;
+  background: var(--clay-main); color: #fff; font-size: 11px; font-weight: 700;
+}
+
+/* ---------- 카드 / 목록 ---------- */
+.card { background: var(--bg-paper); border: 1px solid var(--ink-line); border-radius: 20px; }
+.list-card { padding: 6px 16px; }
+.list-card.tight { padding: 6px 14px; }
+.row {
+  display: flex; align-items: center; padding: 12px 0;
+  border-bottom: 1px solid var(--ink-line);
+}
+.row:last-child { border-bottom: 0; }
+.row .label { flex: 1; font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+.row .value { font-size: 15px; font-weight: 700; line-height: 1.4; white-space: nowrap; }
+
+/* ---------- 버튼 ---------- */
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 13px 20px; border-radius: 16px;
+  font-size: 15px; font-weight: 700; line-height: 1.4; white-space: nowrap;
+  background: var(--leaf-main); color: var(--ink-main);
+}
+.btn.full { width: 100%; }
+.btn.paper { background: var(--bg-paper); }
+.btn.cream { background: var(--bg-cream); }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+
+/* ---------- 칩 / 태그 ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px; border-radius: 999px;
+  background: var(--bg-paper); border: 1.5px solid var(--ink-line);
+  font-size: 12px; font-weight: 500; line-height: 1.45; color: var(--ink-soft);
+  white-space: nowrap;
+}
+.chip.selected { background: var(--sun-soft); color: var(--ink-main); }
+.tag {
+  display: inline-flex; padding: 3px 10px; border-radius: 999px;
+  background: var(--sun-main); font-size: 11px; font-weight: 700; line-height: 1.3;
+}
+
+/* ---------- 입력 ---------- */
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field > label { font-size: 12px; font-weight: 500; line-height: 1.45; color: var(--ink-soft); }
+.field input, .field select, .field textarea {
+  width: 100%; height: 50px; padding: 0 16px;
+  background: var(--bg-paper); border: 1.5px solid var(--ink-line); border-radius: 14px;
+  font-size: 14px; line-height: 1.5; outline: none;
+}
+.field textarea { height: 96px; padding: 12px 16px; resize: none; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--ink-main); }
+.field select {
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%232b3a33' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center;
+}
+.field-row { display: flex; gap: 10px; }
+.field-row .field { flex: 1; }
+.form { display: flex; flex-direction: column; gap: 14px; }
+
+/* 세그먼트 */
+.segmented {
+  display: flex; gap: 4px; padding: 4px;
+  background: var(--bg-paper); border: 1px solid var(--ink-line); border-radius: 16px;
+}
+.seg {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 0; border-radius: 12px; border: 1px solid transparent;
+  font-size: 14px; font-weight: 500; line-height: 1.45; color: var(--ink-soft);
+}
+.seg.active {
+  background: var(--sun-soft); border-color: var(--ink-line);
+  font-size: 15px; font-weight: 700; line-height: 1.4; color: var(--ink-main);
+}
+
+/* 식물 일러스트 (성장 단계 이미지) */
+.plant-img { position: relative; flex-shrink: 0; }
+.plant-img img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.avatar {
+  position: relative; flex-shrink: 0; overflow: hidden; border-radius: 50%;
+}
+.avatar .plant-img { position: absolute; }
+.bg-sky { background: var(--sky-soft); }
+.bg-berry { background: var(--berry-soft); }
+.bg-leaf { background: var(--leaf-soft); }
+.bg-clay { background: var(--clay-soft); }
+.bg-sun { background: var(--sun-soft); }
+.bg-paper { background: var(--bg-paper); }
+
+/* 토스트 */
+.toast {
+  position: fixed; left: 50%; bottom: 104px; z-index: 50;
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+  max-width: 340px; padding: 12px 18px; border-radius: 14px;
+  background: var(--ink-main); color: #fff; font-size: 13px; font-weight: 500; text-align: center;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* 확인 대화상자 */
+.dialog-back {
+  position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
+  background: rgba(43, 58, 51, 0.45); padding: 24px;
+}
+.dialog {
+  width: 100%; max-width: 320px; padding: 22px 20px 18px;
+  background: var(--bg-paper); border: 1.5px solid var(--ink-main); border-radius: 24px;
+}
+.dialog h3 { font-size: 17px; font-weight: 700; line-height: 1.4; }
+.dialog p { margin-top: 6px; font-size: 13px; color: var(--ink-soft); }
+.dialog .actions { display: flex; gap: 8px; margin-top: 18px; }
+.dialog .actions .btn { flex: 1; }
+
+/* =========================================================
+   내 정원 (index.html)
+   ========================================================= */
+.switcher { display: flex; gap: 14px; overflow-x: auto; padding: 2px 2px 4px; margin: -2px -2px -4px; scrollbar-width: none; }
+.switcher::-webkit-scrollbar { display: none; }
+.switch { display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0; font-size: 12px; color: var(--ink-soft); }
+.switch .avatar { width: 56px; height: 56px; }
+.switch .avatar .plant-img { width: 45px; height: 50px; left: 6px; top: 6px; }
+.switch.selected { font-size: 11px; font-weight: 700; line-height: 1.3; color: var(--ink-main); }
+.switch.selected .avatar { border: 2px solid var(--ink-main); }
+.switch.selected .avatar .plant-img { left: 4px; top: 4px; }
+.switch .add {
+  display: flex; align-items: center; justify-content: center;
+  width: 56px; height: 56px; border-radius: 28px; border: 1.5px dashed var(--ink-soft);
+}
+
+.hero { overflow: hidden; border-radius: 24px; cursor: pointer; }
+.hero .scene { position: relative; height: 236px; background: var(--scene-bg); }
+.hero .scene .plant-img { width: 195px; height: 214px; left: 50%; margin-left: -97.5px; top: 12px; position: absolute; }
+.hero .info { display: flex; flex-direction: column; gap: 14px; padding: 16px 18px 18px; }
+.hero .name-row { display: flex; align-items: center; }
+.hero .name-row .name { flex: 1; min-width: 0; }
+.hero .name-row h3 { font-size: 24px; font-weight: 700; line-height: 1.3; }
+.hero .name-row .meta { font-size: 12px; color: var(--ink-soft); line-height: 1.45; }
+.water-pill {
+  display: inline-flex; align-items: center; gap: 4px; padding: 7px 12px; flex-shrink: 0;
+  background: var(--sky-soft); border: 1px solid var(--ink-line); border-radius: 999px;
+  font-size: 15px; font-weight: 700; line-height: 1.4;
+}
+.progress { display: flex; gap: 6px; }
+.progress .seg-item { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-soft); }
+.progress .bar { width: 100%; height: 8px; border-radius: 4px; background: var(--ink-line); }
+.progress .done .bar { background: var(--leaf-main); }
+.progress .done { color: var(--ink-main); }
+.progress .now .bar { background: var(--sun-main); border: 1.5px solid var(--ink-main); }
+.progress .now { font-size: 11px; font-weight: 700; line-height: 1.3; color: var(--ink-main); }
+.hero .caption { font-size: 13px; font-weight: 500; line-height: 1.2; color: var(--ink-soft); }
+
+.stats { display: flex; gap: 10px; }
+.stat {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 14px;
+  background: var(--bg-paper); border: 1px solid var(--ink-line); border-radius: 16px;
+}
+.stat .value { font-size: 19px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.stat .label { font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
+
+.thirsty-list { display: flex; flex-direction: column; gap: 10px; }
+.thirsty-item {
+  display: flex; align-items: center; gap: 12px; padding: 12px;
+  background: var(--bg-paper); border: 1px solid var(--ink-line); border-radius: 16px;
+}
+.thirsty-item .avatar { width: 48px; height: 48px; }
+.thirsty-item .avatar .plant-img { width: 39px; height: 43px; left: 5px; top: 5px; }
+.thirsty-item .info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; white-space: nowrap; }
+.thirsty-item .info b { font-size: 15px; font-weight: 700; line-height: 1.4; }
+.thirsty-item .info span { font-size: 12px; font-weight: 500; line-height: 1.45; color: var(--clay-main); overflow: hidden; text-overflow: ellipsis; }
+.empty-note { padding: 18px; text-align: center; font-size: 13px; color: var(--ink-soft); }
+
+/* =========================================================
+   식물 상세 (plant-detail.html)
+   ========================================================= */
+.profile { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 24px; }
+.profile .plant-img { width: 136px; height: 150px; }
+.profile .p-info { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.profile .p-info .nick { font-size: 30px; font-weight: 700; line-height: 1.3; }
+.profile .p-info .species { font-size: 14px; font-weight: 500; line-height: 1.45; }
+.profile .p-info .sci { font-size: 12px; color: var(--ink-soft); }
+
+.stages { display: flex; gap: 8px; }
+.stage-card {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 10px 6px; background: var(--bg-paper); border: 1px solid var(--ink-line); border-radius: 16px;
+}
+.stage-card .plant-img { width: 56px; height: 62px; }
+.stage-card b { font-size: 16px; font-weight: 700; line-height: 1.3; }
+.stage-card span { font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
+.stage-card.locked .plant-img { opacity: 0.3; }
+.stage-card.locked b { color: var(--ink-soft); }
+
+.memo { display: flex; flex-direction: column; gap: 4px; padding: 14px 18px 16px; background: var(--sun-soft); border-radius: 6px; }
+.memo .tit { font-size: 11px; font-weight: 700; line-height: 1.3; color: var(--clay-main); }
+.memo p { font-size: 19px; font-weight: 500; line-height: 1.2; word-break: keep-all; }
+
+.water-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.water-row .circle {
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 32px; height: 32px; border-radius: 16px; background: var(--sky-soft);
+}
+.water-row .date { flex: 1; font-size: 14px; font-weight: 500; line-height: 1.45; }
+.water-row .ml { font-size: 15px; font-weight: 700; line-height: 1.4; }
+.delete-box { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.delete-box p { font-size: 12px; color: var(--ink-soft); }
+
+/* =========================================================
+   식물 등록 (plant-add.html)
+   ========================================================= */
+.intro { display: flex; flex-direction: column; gap: 2px; }
+.intro h1 { font-size: 24px; font-weight: 700; line-height: 1.3; }
+.intro p { font-size: 14px; font-weight: 500; line-height: 1.2; color: var(--ink-soft); }
+.search {
+  display: flex; align-items: center; gap: 10px; padding: 6px 14px;
+  background: var(--bg-paper); border: 1px solid var(--ink-line); border-radius: 18px;
+}
+.search input { flex: 1; min-width: 0; height: 40px; border: 0; outline: none; background: none; font-size: 14px; font-weight: 500; }
+.search input::placeholder { color: var(--ink-soft); font-weight: 400; }
+.flow { display: flex; align-items: center; gap: 4px; }
+.flow .step {
+  flex: 1; min-width: 0; display: flex; justify-content: center; padding: 6px 10px;
+  background: var(--bg-paper); border: 1px solid var(--ink-line); border-radius: 999px;
+  font-size: 12px; font-weight: 500; line-height: 1.45; white-space: nowrap;
+}
+.flow .step.on-sun { background: var(--sun-soft); }
+.flow .step.on-berry { background: var(--berry-soft); }
+.flow .step.on-clay { background: var(--clay-soft); }
+.flow .step.dim { opacity: 0.45; }
+.flow .step.muted { color: var(--ink-soft); }
+
+.result { display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 24px; }
+.result .head { display: flex; align-items: center; gap: 10px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px;
+  background: var(--berry-main); color: #fff; font-size: 11px; font-weight: 700; line-height: 1.3;
+}
+.badge.db { background: var(--leaf-main); }
+.result .source { font-size: 12px; font-weight: 500; line-height: 1.45; color: var(--berry-main); }
+.result .source.db { color: var(--leaf-main); }
+.species { display: flex; align-items: center; gap: 12px; }
+.species .thumb {
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 72px; height: 72px; background: var(--bg-paper); border: 1px solid var(--ink-line); border-radius: 18px;
+}
+.species .thumb .plant-img { width: 56px; height: 62px; }
+.species h3 { font-size: 24px; font-weight: 700; line-height: 1.3; }
+.species .sci { font-size: 12px; color: var(--ink-soft); }
+.specs { display: flex; gap: 8px; }
+.spec {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 10px;
+  background: var(--bg-paper); border: 1px solid var(--ink-line); border-radius: 14px;
+}
+.spec b { font-size: 15px; font-weight: 700; line-height: 1.4; white-space: nowrap; }
+.spec span { font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
+.result .note { font-size: 12px; color: var(--ink-soft); }
+.result .actions { display: flex; gap: 8px; }
+.result .actions .btn:first-child { flex: 1; }
+
+/* AI 검색 중 */
+.loading-row { display: flex; align-items: center; gap: 14px; }
+.spinner { position: relative; width: 40px; height: 40px; flex-shrink: 0; }
+.spinner .ring { position: absolute; inset: 0; border-radius: 50%; border: 5px solid var(--berry-soft); }
+.spinner .arc {
+  position: absolute; inset: 0; border-radius: 50%; border: 5px solid transparent;
+  border-top-color: var(--berry-main); border-right-color: var(--berry-main); border-bottom-color: var(--berry-main);
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-row h3, .empty-head h3 { font-size: 17px; font-weight: 700; line-height: 1.4; }
+.loading-row p, .empty-head p { font-size: 13px; color: var(--ink-soft); }
+.skeleton { display: flex; gap: 10px; }
+.skeleton i { flex: 1; height: 82px; border-radius: 14px; background: #f3eee2; animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.55; } }
+.empty-head { display: flex; align-items: center; gap: 14px; }
+.empty-head .q {
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 48px; height: 48px; border-radius: 24px; background: var(--clay-soft);
+  font-size: 24px; font-weight: 700; color: var(--clay-main);
+}
+
+/* 직접 입력 */
+.welcome { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+.welcome .avatar { width: 56px; height: 56px; background: var(--bg-paper); border: 2px solid var(--ink-main); }
+.welcome .avatar .plant-img { width: 45px; height: 50px; left: 4px; top: 4px; }
+.welcome b { display: block; font-size: 14px; font-weight: 500; line-height: 1.2; color: var(--ink-soft); }
+.welcome span { font-size: 12px; color: var(--ink-soft); }
+.loc-chip { gap: 6px; padding: 8px 12px; border-width: 1px; font-weight: 400; cursor: pointer; }
+.loc-chip.selected { font-weight: 500; }
+.loc-chip.add { border-style: dashed; border-color: var(--ink-soft); background: none; gap: 4px; }
+.tip { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; background: var(--sun-soft); border-radius: 18px; }
+.tip .circle {
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 34px; height: 34px; border-radius: 17px; background: var(--bg-paper);
+}
+.tip p { font-size: 12px; font-weight: 500; line-height: 1.45; align-self: center; }
+
+/* 식물 등록: 값 고치기(인라인 입력) */
+.spec .mini {
+  width: 100%; height: 30px; padding: 0 8px; border: 1.5px solid var(--ink-line); border-radius: 8px;
+  background: var(--bg-paper); font-size: 14px; font-weight: 700; outline: none;
+}
+.spec .mini:focus { border-color: var(--ink-main); }
