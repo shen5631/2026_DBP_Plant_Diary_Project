@@ -19,6 +19,10 @@ public interface species_repository extends JpaRepository<species,Integer> {
 
     @Query(value = "SELECT species_id FROM plant_species WHERE plant_name = :name", nativeQuery = true)
     Integer select_id(@Param("name") String name);
+
+    // 식물 등록 시 종이 존재하는지 확인
+    @Query(value = "SELECT COUNT(*) FROM plant_species WHERE species_id = :speciesId", nativeQuery = true)
+    int count_by_id(@Param("speciesId") int speciesId);
 }
 
 

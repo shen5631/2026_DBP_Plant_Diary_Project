@@ -10,7 +10,7 @@ public class plant_img {
     @Column(name = "img_id", nullable = false)
     private int imgId;
 
-    @Column(name = "imgName", nullable = false)
+    @Column(name = "img_name", nullable = false)
     private String imgName;
 
     @Column(name = "img_day", nullable = false)

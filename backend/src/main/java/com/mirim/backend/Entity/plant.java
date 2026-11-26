@@ -1,11 +1,8 @@
 package com.mirim.backend.Entity;
 
 import jakarta.persistence.*;
-import org.hibernate.annotations.Fetch;
 
-import javax.annotation.processing.Generated;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "my_plant")
@@ -16,13 +13,12 @@ public class plant {
     @Column(name = "plant_id", nullable = false)
     private int plantId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "species_id", nullable = false)
-    private species species;
+    // FK는 쿼리로 직접 JOIN 하므로 객체 연결(@ManyToOne) 대신 숫자 컬럼으로 둔다
+    @Column(name = "species_id", nullable = false)
+    private int speciesId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "location_Id", nullable = false)
-    private location locationId;
+    @Column(name = "location_id", nullable = false)
+    private int locationId;
 
     @Column(name = "area", nullable = false)
     private String area;
@@ -31,7 +27,7 @@ public class plant {
     private String nickname;
 
     @Column(name = "start_date", nullable = false)
-    private LocalDate start_date;
+    private LocalDate startDate;
 
     @Column(name = "memo", nullable = true)
     private String memo;
@@ -44,19 +40,19 @@ public class plant {
         this.plantId = plantId;
     }
 
-    public species getSpecies() {
-        return species;
+    public int getSpeciesId() {
+        return speciesId;
     }
 
-    public void setSpecies(species species) {
-        this.species = species;
+    public void setSpeciesId(int speciesId) {
+        this.speciesId = speciesId;
     }
 
-    public location getLocationId() {
+    public int getLocationId() {
         return locationId;
     }
 
-    public void setLocationId(location locationId) {
+    public void setLocationId(int locationId) {
         this.locationId = locationId;
     }
 
@@ -76,12 +72,12 @@ public class plant {
         this.nickname = nickname;
     }
 
-    public LocalDate getStart_date() {
-        return start_date;
+    public LocalDate getStartDate() {
+        return startDate;
     }
 
-    public void setStart_date(LocalDate start_date) {
-        this.start_date = start_date;
+    public void setStartDate(LocalDate startDate) {
+        this.startDate = startDate;
     }
 
     public String getMemo() {
@@ -91,9 +87,4 @@ public class plant {
     public void setMemo(String memo) {
         this.memo = memo;
     }
-
-
-
-
-
 }

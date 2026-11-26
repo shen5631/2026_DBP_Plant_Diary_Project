@@ -15,7 +15,7 @@ public class location {
     private String locationName;
 
     @Column(name = "light_location", nullable = false)
-    private int lightLocation;
+    private String lightLocation;
 
     public int getLocationId() {
         return locationId;
@@ -33,11 +33,11 @@ public class location {
         this.locationName = locationName;
     }
 
-    public int getLightLocation() {
+    public String getLightLocation() {
         return lightLocation;
     }
 
-    public void setLightLocation(int lightLocation) {
+    public void setLightLocation(String lightLocation) {
         this.lightLocation = lightLocation;
     }
 }
