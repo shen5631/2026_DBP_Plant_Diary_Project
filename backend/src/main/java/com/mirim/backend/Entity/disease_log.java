@@ -1,43 +1,30 @@
 package com.mirim.backend.Entity;
 
 import jakarta.persistence.*;
-import org.springframework.cglib.core.Local;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "disease_log")
 public class disease_log {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "img_id", nullable = false)
-    private int imgId;
-
     @Column(name = "disease_log_id", nullable = false)
     private int diseaseLogId;
 
-    @JoinColumn(name = "plant_id", nullable = false)
-    @ManyToOne(fetch = FetchType.LAZY)
-    private plant plantId;
+    // FK는 쿼리로 직접 JOIN 하므로 객체 연결(@ManyToOne) 대신 숫자 컬럼으로 둔다
+    @Column(name = "plant_id", nullable = false)
+    private int plantId;
 
-    @JoinColumn(name = "disease_id", nullable = false)
-    @ManyToOne(fetch = FetchType.LAZY)
-    private disease diseaseId;
+    @Column(name = "disease_id", nullable = false)
+    private int diseaseId;
 
     @Column(name = "disease_date", nullable = false)
     private LocalDate diseaseDate;
 
-    @Column(name = "clear_date", nullable = false)
+    // NULL이면 아직 해결되지 않은(진행 중인) 질병
+    @Column(name = "clear_date", nullable = true)
     private LocalDate clearDate;
-
-    public int getImgId() {
-        return imgId;
-    }
-
-    public void setImgId(int imgId) {
-        this.imgId = imgId;
-    }
 
     public int getDiseaseLogId() {
         return diseaseLogId;
@@ -47,19 +34,19 @@ public class disease_log {
         this.diseaseLogId = diseaseLogId;
     }
 
-    public plant getPlantId() {
+    public int getPlantId() {
         return plantId;
     }
 
-    public void setPlantId(plant plantId) {
+    public void setPlantId(int plantId) {
         this.plantId = plantId;
     }
 
-    public disease getDiseaseId() {
+    public int getDiseaseId() {
         return diseaseId;
     }
 
-    public void setDiseaseId(disease diseaseId) {
+    public void setDiseaseId(int diseaseId) {
         this.diseaseId = diseaseId;
     }
 
