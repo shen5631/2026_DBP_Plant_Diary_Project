@@ -2,6 +2,7 @@ package com.mirim.backend.Entity;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -18,7 +19,7 @@ public class water {
     private plant plantId;
 
     @Column(name = "water_date", nullable = false)
-    private LocalDateTime waterDate;
+    private LocalDate waterDate;
 
     @Column(name = "water_ml", nullable = false)
     private int waterMl;
@@ -39,11 +40,11 @@ public class water {
         this.plantId = plantId;
     }
 
-    public LocalDateTime getWaterDate() {
+    public LocalDate getWaterDate() {
         return waterDate;
     }
 
-    public void setWaterDate(LocalDateTime waterDate) {
+    public void setWaterDate(LocalDate waterDate) {
         this.waterDate = waterDate;
     }
 

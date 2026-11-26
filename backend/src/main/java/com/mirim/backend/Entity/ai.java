@@ -2,6 +2,7 @@ package com.mirim.backend.Entity;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -17,7 +18,7 @@ public class ai {
     private plant plantId;
 
     @Column(name = "ai_log_date", nullable = false)
-    private LocalDateTime aiLogDate;
+    private LocalDate aiLogDate;
 
     @Column(name = "user_text", nullable = false)
     private String userText;
@@ -41,11 +42,11 @@ public class ai {
         this.plantId = plantId;
     }
 
-    public LocalDateTime getAiLogDate() {
+    public LocalDate getAiLogDate() {
         return aiLogDate;
     }
 
-    public void setAiLogDate(LocalDateTime aiLogDate) {
+    public void setAiLogDate(LocalDate aiLogDate) {
         this.aiLogDate = aiLogDate;
     }
 

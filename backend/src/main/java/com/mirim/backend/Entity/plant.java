@@ -4,16 +4,17 @@ import jakarta.persistence.*;
 import org.hibernate.annotations.Fetch;
 
 import javax.annotation.processing.Generated;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "my_plant")
 public class plant {
 
-        @Id
-        @GeneratedValue(strategy = GenerationType.IDENTITY)
-        @Column(name = "plant_id", nullable = false)
-        private int plantId;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "plant_id", nullable = false)
+    private int plantId;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "species_id", nullable = false)
@@ -30,7 +31,7 @@ public class plant {
     private String nickname;
 
     @Column(name = "start_date", nullable = false)
-    private LocalDateTime start_date;
+    private LocalDate start_date;
 
     @Column(name = "memo", nullable = true)
     private String memo;
@@ -75,11 +76,11 @@ public class plant {
         this.nickname = nickname;
     }
 
-    public LocalDateTime getStart_date() {
+    public LocalDate getStart_date() {
         return start_date;
     }
 
-    public void setStart_date(LocalDateTime start_date) {
+    public void setStart_date(LocalDate start_date) {
         this.start_date = start_date;
     }
 

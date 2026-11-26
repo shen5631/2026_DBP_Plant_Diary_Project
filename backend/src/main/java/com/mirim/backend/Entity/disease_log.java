@@ -3,6 +3,7 @@ package com.mirim.backend.Entity;
 import jakarta.persistence.*;
 import org.springframework.cglib.core.Local;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -25,10 +26,10 @@ public class disease_log {
     private disease diseaseId;
 
     @Column(name = "disease_date", nullable = false)
-    private LocalDateTime diseaseDate;
+    private LocalDate diseaseDate;
 
     @Column(name = "clear_date", nullable = false)
-    private LocalDateTime clearDate;
+    private LocalDate clearDate;
 
     public int getImgId() {
         return imgId;
@@ -62,19 +63,19 @@ public class disease_log {
         this.diseaseId = diseaseId;
     }
 
-    public LocalDateTime getDiseaseDate() {
+    public LocalDate getDiseaseDate() {
         return diseaseDate;
     }
 
-    public void setDiseaseDate(LocalDateTime diseaseDate) {
+    public void setDiseaseDate(LocalDate diseaseDate) {
         this.diseaseDate = diseaseDate;
     }
 
-    public LocalDateTime getClearDate() {
+    public LocalDate getClearDate() {
         return clearDate;
     }
 
-    public void setClearDate(LocalDateTime clearDate) {
+    public void setClearDate(LocalDate clearDate) {
         this.clearDate = clearDate;
     }
 }
