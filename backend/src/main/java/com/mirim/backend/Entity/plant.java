@@ -7,12 +7,13 @@ import javax.annotation.processing.Generated;
 import java.time.LocalDateTime;
 
 @Entity
+@Table(name = "my_plant")
 public class plant {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "plant_id", nullable = false)
-    private int plantId;
+        @Id
+        @GeneratedValue(strategy = GenerationType.IDENTITY)
+        @Column(name = "plant_id", nullable = false)
+        private int plantId;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "species_id", nullable = false)

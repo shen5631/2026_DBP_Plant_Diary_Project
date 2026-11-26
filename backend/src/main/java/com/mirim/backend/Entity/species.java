@@ -3,6 +3,7 @@ package com.mirim.backend.Entity;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "plant_species")
 public class species {
 
     @Id

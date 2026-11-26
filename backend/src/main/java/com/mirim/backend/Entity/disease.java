@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import org.springframework.data.repository.cdi.Eager;
 
 @Entity
+@Table(name = "disease")
 public class disease {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

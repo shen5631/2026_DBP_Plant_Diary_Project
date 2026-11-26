@@ -3,6 +3,7 @@ package com.mirim.backend.Entity;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "plant_img")
 public class plant_img {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

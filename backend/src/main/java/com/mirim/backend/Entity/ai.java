@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
+@Table(name = "ai_log")
 public class ai {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -6,6 +6,7 @@ import org.springframework.cglib.core.Local;
 import java.time.LocalDateTime;
 
 @Entity
+@Table(name = "disease_log")
 public class disease_log {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
