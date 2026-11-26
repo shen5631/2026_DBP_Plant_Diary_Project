@@ -11,7 +11,7 @@ public class species {
     @Column(name = "species_id", nullable = false)
     private int speciesId;
 
-    @Column(name = "plant_name", nullable = false)
+    @Column(name = "plantName", nullable = false)
     private String plantName;
 
     @Column(name = "scientific", nullable = true)
