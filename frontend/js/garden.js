@@ -8,7 +8,6 @@ const diseaseCache = {};                           // { plantId: 질병 이력 }
 const $ = (id) => document.getElementById(id);
 const current = () => plants.find((p) => p.plantId === selectedId);
 
-// ---------- 그리기 ----------
 function renderSwitcher() {
   const items = plants.map((p) => {
     const sel = p.plantId === selectedId;
@@ -95,7 +94,6 @@ function renderEmpty() {
   $("thirsty-list").innerHTML = "";
 }
 
-// ---------- 서버 호출 ----------
 async function loadDisease(plantId) {
   if (diseaseCache[plantId]) return;
   try {

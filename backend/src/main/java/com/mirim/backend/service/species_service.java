@@ -5,6 +5,7 @@ import com.mirim.backend.DTO.SpeciesResponse_DTO;
 import com.mirim.backend.DTO.ai_lookup_DTO;
 import com.mirim.backend.DTO.post_species_DTO;
 import com.mirim.backend.exception.api_exception;
+import com.mirim.backend.repository.plant_repository;
 import com.mirim.backend.repository.species_repository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,10 +24,12 @@ public class species_service {
     private static final Set<String> SOURCES = Set.of("HUMAN", "AI");
 
     private final species_repository species_repository;
+    private final plant_repository plant_repository;
     private final gemini_service gemini_service;
 
-    public species_service(species_repository species_repository, gemini_service gemini_service) {
+    public species_service(species_repository species_repository, plant_repository plant_repository, gemini_service gemini_service) {
         this.species_repository = species_repository;
+        this.plant_repository = plant_repository;
         this.gemini_service = gemini_service;
     }
 
@@ -69,10 +72,8 @@ public class species_service {
         return new SpeciesAiResponse_DTO(name, scientific, r.water(), r.waterSize(), r.sunlight(), "AI");
     }
 
-    // 2-3. 식물 종 저장
     @Transactional
     public int insert_species(post_species_DTO speciesDto){
-        // 입력값 검증 (400)
         if (speciesDto.plantName() == null || speciesDto.plantName().isBlank()) throw bad("식물 이름을 입력해 주세요.");
         String name = speciesDto.plantName().trim();
         if (name.length() > 50) throw bad("식물 이름은 50자 이하로 입력해 주세요.");
@@ -90,16 +91,13 @@ public class species_service {
         if (speciesDto.source() == null || !SOURCES.contains(speciesDto.source()))
             throw bad("등록 방식은 HUMAN 또는 AI여야 해요.");
 
-        // 이름 중복 (409)
-        if (species_repository.count_name(name) > 0)
-            throw new api_exception(HttpStatus.CONFLICT, "이미 등록된 식물 종이에요.");
-
+        // 이름 중복은 DB의 UNIQUE(uq_species_name)가 막고, global_exception_handler가 409 메시지로 바꿔준다
         post_species_DTO cleaned = new post_species_DTO(
                 name, scientific, speciesDto.water(), speciesDto.waterSize(),
                 speciesDto.sunlight(), speciesDto.source());
         species_repository.insert_species(cleaned);
 
-        return species_repository.select_id(name);
+        return plant_repository.select_last_insert_id();
     }
 
     // 사용자에게는 같은 메시지를 보여주고, 어떤 규칙에 걸렸는지는 서버 로그에만 남긴다

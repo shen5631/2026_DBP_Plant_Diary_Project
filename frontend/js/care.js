@@ -1,11 +1,10 @@
-/* 관리 기록 (care.html): 물주기 기록 / 기록 이력 / 위치 관리 - API 연동
-   GET /api/plants, GET /api/plants/{id}/waters, POST /api/plants/{id}/waters, GET·POST /api/locations */
+/* 관리 기록 (care.html): 물주기 기록 / 기록 이력 - API 연동
+   GET /api/plants, GET /api/plants/{id}/waters, POST /api/plants/{id}/waters */
 
-const TITLES = { water: "물주기 기록", history: "기록 이력", location: "위치 관리" };
+const TITLES = { water: "물주기 기록", history: "기록 이력" };
 let view = TITLES[location.hash.slice(1)] ? location.hash.slice(1) : "water";
 
 let plants = [];                          // 내 식물 (목록 + 상세)
-let locations = [];                       // 위치
 let watersCache = {};                     // { plantId: 물주기 이력(최신순) }
 let loaded = false;
 
@@ -14,17 +13,12 @@ let pickedId = null;                      // 누구에게 줄까요?
 let amount = 150;
 let waterDate = todayStr();
 let lastResult = null;                    // 방금 기록한 결과(과습 경고)
-// 기록 이력 화면 상태
-let filterId = "all";
-// 위치 관리 화면 상태
-let newLight = "반양지";
 
 const $view = document.getElementById("view");
 const plantOf = (id) => plants.find((p) => p.plantId === id);
 
-// ---------------- 데이터 ----------------
 async function loadBase() {
-  [plants, locations] = await Promise.all([loadGarden(), API.locations()]);
+  plants = await loadGarden();
   loaded = true;
   if (!plantOf(pickedId)) pickedId = plants.length ? plants[0].plantId : null;
   if (pickedId) amount = plantOf(pickedId).waterSize;
@@ -36,7 +30,6 @@ async function loadWaters(ids) {
   need.forEach((id, i) => (watersCache[id] = results[i]));
 }
 
-/* ---------------- 물주기 기록 ---------------- */
 function renderWater() {
   if (!plants.length) { $view.innerHTML = `<div class="card empty-note">먼저 식물을 등록해 주세요 🌱<div style="margin-top:12px"><a class="btn" href="plant-add.html">식물 등록하기</a></div></div>`; return; }
   const p = plantOf(pickedId);
@@ -97,13 +90,9 @@ async function recordWater() {
   }
 }
 
-/* ---------------- 기록 이력 ---------------- */
 function renderHistory() {
   if (!plants.length) { $view.innerHTML = `<div class="card empty-note">식물을 등록하면 물주기 기록이 여기에 쌓여요</div>`; return; }
-  const chips = [`<button type="button" class="chip${filterId === "all" ? " selected" : ""}" data-filter="all">전체</button>`]
-    .concat(plants.map((p) => `<button type="button" class="chip${filterId === p.plantId ? " selected" : ""}" data-filter="${p.plantId}">${p.nickname}</button>`)).join("");
-
-  const targets = filterId === "all" ? plants : [plantOf(filterId)];
+  const targets = plants;                       // 모든 식물의 기록을 한 번에 보여준다
 
   // 과습 경고: 평균 간격이 물 주기의 절반보다 짧은 식물 중 가장 심한 식물
   let worst = null;
@@ -118,20 +107,10 @@ function renderHistory() {
       <p>뿌리가 썩을 수 있어요! 흙이 다 마르면 주세요</p>
     </section>` : "";
 
-  // 선택한 식물들의 모든 기록 (최신순)
   const rows = [];
   targets.forEach((p) => (watersCache[p.plantId] || []).forEach((l) => rows.push({ ...l, plant: p })));
   rows.sort((a, b) => (a.waterDate < b.waterDate ? 1 : a.waterDate > b.waterDate ? -1 : b.logId - a.logId));
 
-  // 이번 달 요약
-  const month = todayStr().slice(0, 7);
-  const thisMonth = rows.filter((r) => r.waterDate.startsWith(month));
-  const avg = thisMonth.length ? Math.round(thisMonth.reduce((a, r) => a + r.waterMl, 0) / thisMonth.length) : 0;
-  const counts = {};
-  thisMonth.forEach((r) => (counts[r.plant.nickname] = (counts[r.plant.nickname] || 0) + 1));
-  const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
-
-  // 날짜별 묶음
   const byDay = {};
   rows.forEach((r) => (byDay[r.waterDate] = byDay[r.waterDate] || []).push(r));
   const days = Object.keys(byDay).sort().reverse().map((d) => `
@@ -144,13 +123,7 @@ function renderHistory() {
     </section>`).join("");
 
   $view.innerHTML = `
-    <div class="filter">${chips}</div>
     ${warning}
-    <div class="sum-row">
-      <div class="sum"><b>${thisMonth.length}회</b><span>이번 달 물주기</span></div>
-      <div class="sum"><b>${avg}ml</b><span>평균 물 양</span></div>
-      <div class="sum"><b>${top ? top[0] : "-"}</b><span>가장 자주</span></div>
-    </div>
     ${days || `<div class="card empty-note">아직 물주기 기록이 없어요</div>`}`;
 
   // 식물 이름은 사용자가 쓴 글이라 textContent로 넣는다
@@ -161,55 +134,6 @@ function renderHistory() {
   });
 }
 
-/* ---------------- 위치 관리 ---------------- */
-const LIGHT_STYLE = {
-  "양지":   { bg: "bg-sun-soft",   icon: "sun-16",       big: "sun-24" },
-  "반양지": { bg: "bg-clay-soft",  icon: "half-16-clay", big: "half-24" },
-  "음지":   { bg: "bg-berry-soft", icon: "moon-16",      big: "moon-24" },
-};
-
-function renderLocation() {
-  const legend = ["양지", "반양지", "음지"].map((l) =>
-    `<span class="${LIGHT_STYLE[l].bg}">${icon(LIGHT_STYLE[l].icon, 16)}${l}</span>`).join("");
-
-  const list = locations.map((loc) => {
-    const here = plants.filter((p) => p.locationId === loc.locationId);
-    const st = LIGHT_STYLE[loc.lightLocation];
-    return `<div class="card loc-item">
-      <span class="blob ${st.bg}">${icon(st.big, 24)}</span>
-      <div class="info"><b class="t-loc"></b><span>${loc.lightLocation} · 식물 ${here.length}개</span></div>
-      ${here.length ? `<div class="stack">${here.slice(0, 4).map((p) => avatarHtml(p, 34, 28, 31, 1)).join("")}</div>` : ""}
-    </div>`;
-  }).join("");
-
-  const choice = ["양지", "반양지", "음지"].map((l) =>
-    `<button type="button" class="chip${newLight === l ? " selected" : ""}" data-light="${l}">${l}</button>`).join("");
-
-  $view.innerHTML = `
-    <div class="legend">${legend}</div>
-    <div class="loc-list">${list || `<div class="card empty-note">등록된 위치가 없어요</div>`}</div>
-    <section class="add-loc">
-      <h2>새 위치 추가</h2>
-      <div class="field"><label for="loc-name">위치 이름</label><input id="loc-name" type="text" maxlength="50" placeholder="예: 작업실 책상"></div>
-      <div class="choice">${choice}</div>
-      <button type="button" id="loc-add" class="btn paper full">추가하기</button>
-    </section>`;
-  $view.querySelectorAll(".t-loc").forEach((el, i) => (el.textContent = locations[i].locationName));
-}
-
-async function addLocation() {
-  const name = document.getElementById("loc-name").value.trim();
-  if (!name) return showToast("위치 이름을 입력해 주세요");
-  if (name.length > 50) return showToast("위치 이름은 50자 이하로 입력해 주세요");
-  try {
-    await API.addLocation({ locationName: name, lightLocation: newLight });
-    locations = await API.locations();
-    showToast(`${name}${hasBatchim(name) ? "을" : "를"} 추가했어요`);
-    renderLocation();
-  } catch (e) { showToast(e.message); }
-}
-
-/* ---------------- 공통 ---------------- */
 async function render() {
   document.getElementById("title").textContent = TITLES[view];
   document.querySelectorAll(".subnav .seg").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
@@ -217,7 +141,6 @@ async function render() {
     if (!loaded) { showLoading($view); await loadBase(); }
     if (view === "water" && pickedId) { await loadWaters([pickedId]); renderWater(); }
     else if (view === "history") { showLoading($view); await loadWaters(plants.map((p) => p.plantId)); renderHistory(); }
-    else if (view === "location") renderLocation();
     else renderWater();
   } catch (e) {
     showError($view, e, render);
@@ -244,13 +167,14 @@ document.addEventListener("click", async (e) => {
 
   if (t.closest("#water-btn")) { recordWater(); return; }
 
-  const f = t.closest("[data-filter]");
-  if (f) { filterId = f.dataset.filter === "all" ? "all" : Number(f.dataset.filter); renderHistory(); return; }
+  // 투명한 날짜 입력칸은 눌러도 달력이 안 열릴 수 있어서 직접 열어 준다
+  if (t.closest(".date-row")) { try { $view.querySelector("#date").showPicker(); } catch (err) { /* 지원하지 않는 브라우저는 기본 동작 */ } }
 
-  const light = t.closest("[data-light]");
-  if (light) { const nm = document.getElementById("loc-name").value; newLight = light.dataset.light; renderLocation(); document.getElementById("loc-name").value = nm; return; }
+});
 
-  if (t.closest("#loc-add")) addLocation();
+// 날짜는 달력으로만 고른다 (키보드로 한 칸씩 입력하면 중간 값에서 화면이 계속 다시 그려진다)
+document.addEventListener("keydown", (e) => {
+  if (e.target.id === "date" && e.key !== "Tab") e.preventDefault();
 });
 
 document.addEventListener("change", (e) => {

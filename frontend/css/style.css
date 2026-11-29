@@ -39,7 +39,6 @@ img { display: block; max-width: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 input, textarea, select { font: inherit; color: inherit; }
-.hidden { display: none !important; }
 
 /* 앱 프레임: 모바일 폭(390px 기준)으로 가운데 정렬 */
 .app {
@@ -82,8 +81,6 @@ input, textarea, select { font: inherit; color: inherit; }
 
 /* 메인 상단 타이틀 */
 .page-title { padding-top: 6px; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.page-title.with-sub { display: flex; flex-direction: column; }
-.page-title .kicker { font-size: 14px; font-weight: 500; line-height: 1.2; color: var(--ink-soft); }
 
 /* ---------- 하단 탭바 ---------- */
 .tabbar {
@@ -206,7 +203,6 @@ input, textarea, select { font: inherit; color: inherit; }
 .bg-leaf { background: var(--leaf-soft); }
 .bg-clay { background: var(--clay-soft); }
 .bg-sun { background: var(--sun-soft); }
-.bg-paper { background: var(--bg-paper); }
 
 /* 토스트 */
 .toast {
@@ -407,7 +403,6 @@ input, textarea, select { font: inherit; color: inherit; }
 .welcome span { font-size: 12px; color: var(--ink-soft); }
 .loc-chip { gap: 6px; padding: 8px 12px; border-width: 1px; font-weight: 400; cursor: pointer; }
 .loc-chip.selected { font-weight: 500; }
-.loc-chip.add { border-style: dashed; border-color: var(--ink-soft); background: none; gap: 4px; }
 .tip { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; background: var(--sun-soft); border-radius: 18px; }
 .tip .circle {
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;

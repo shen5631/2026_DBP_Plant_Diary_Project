@@ -39,7 +39,6 @@ public class species_controller {
         return species_service.lookup_ai(req);
     }
 
-    // 2-3. 식물 종 저장
     @PostMapping("")
     public ResponseEntity<Map<String,Integer>> post_species(@RequestBody post_species_DTO speciesDto){
         int id = species_service.insert_species(speciesDto);

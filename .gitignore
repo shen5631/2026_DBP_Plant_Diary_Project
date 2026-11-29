@@ -1,0 +1,7 @@
+.env
+.idea/
+.claude/
+*.iml
+backend/build/
+backend/.gradle/
+backend/src/main/resources/application-dev.yml

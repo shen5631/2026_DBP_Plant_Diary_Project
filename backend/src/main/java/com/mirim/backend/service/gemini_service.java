@@ -44,7 +44,6 @@ public class gemini_service {
     // AI가 돌려준 값 (검증은 species_service에서 한다)
     public record Result(boolean found, String scientific, Integer water, Integer waterSize, String sunlight) {}
 
-    // 2-2. 식물 이름으로 재배 정보 조회
     public Result lookup_species(String plantName) {
         JsonNode root = call_gemini(build_lookup_request(plantName));
 
@@ -84,8 +83,6 @@ public class gemini_service {
         if (text.isBlank()) throw ai_failed("AI가 빈 응답을 돌려줬어요.");
         return text;
     }
-
-    // ---------------------------------------------------------------- 요청 본문
 
     // 재배 정보 조회: JSON 형식과 항목을 고정(responseSchema)해서 받는다
     private Map<String, Object> build_lookup_request(String plantName) {
@@ -151,8 +148,6 @@ public class gemini_service {
                 )
         );
     }
-
-    // ---------------------------------------------------------------- 공통 호출
 
     // Gemini를 호출하고 응답 JSON을 돌려준다. 실패하면 502(api_exception)를 던진다
     private JsonNode call_gemini(Map<String, Object> body) {

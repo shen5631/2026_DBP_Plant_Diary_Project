@@ -31,7 +31,16 @@ public class global_exception_handler {
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<Map<String, Object>> handleIntegrity(DataIntegrityViolationException e) {
-        return body(HttpStatus.CONFLICT, "데이터 제약 조건에 맞지 않습니다. (중복이거나 연결된 데이터가 없습니다)");
+        // DB가 알려준 제약조건 이름(.sql의 CONSTRAINT 이름)으로 알맞은 메시지를 고른다
+        String cause = String.valueOf(e.getMostSpecificCause().getMessage());
+        if (cause.contains("uq_plant_nickname")) return body(HttpStatus.CONFLICT, "이미 사용 중인 닉네임이에요.");
+        if (cause.contains("uq_species_name"))   return body(HttpStatus.CONFLICT, "이미 등록된 식물 종이에요.");
+        if (cause.contains("fk_plant_species"))  return body(HttpStatus.NOT_FOUND, "식물 종을 찾을 수 없습니다.");
+        if (cause.contains("fk_plant_location")) return body(HttpStatus.NOT_FOUND, "위치를 찾을 수 없습니다.");
+        if (cause.contains("fk_dlog_disease"))   return body(HttpStatus.NOT_FOUND, "질병을 찾을 수 없습니다.");
+        if (cause.contains("fk_dlog_plant") || cause.contains("fk_water_plant") || cause.contains("fk_ailog_plant"))
+            return body(HttpStatus.NOT_FOUND, "식물을 찾을 수 없습니다.");
+        return body(HttpStatus.CONFLICT, "데이터 제약 조건에 맞지 않습니다.");
     }
 
     private ResponseEntity<Map<String, Object>> body(HttpStatus status, String message) {

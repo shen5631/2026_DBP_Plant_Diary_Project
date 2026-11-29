@@ -24,7 +24,6 @@ const $view = document.getElementById("view");
 const plantOf = (id) => plants.find((p) => p.plantId === id);
 const diseaseOf = (id) => diseases.find((d) => d.diseaseId === id);
 
-/* ---------------- 데이터 ---------------- */
 async function loadBase() {
   [plants, diseases] = await Promise.all([loadGarden(), API.diseases()]);
   loaded = true;
@@ -38,14 +37,13 @@ async function loadLogs() {
   allLogs = lists.flatMap((logs, i) => logs.map((l) => ({ ...l, plantId: plants[i].plantId })));
 }
 
-/* ---------------- 질병 기록 ---------------- */
 function renderRecord() {
   if (!plants.length) { $view.innerHTML = `<div class="card empty-note">먼저 식물을 등록해 주세요 🌱<div style="margin-top:12px"><a class="btn" href="plant-add.html">식물 등록하기</a></div></div>`; return; }
   const cards = diseases.map((d) => {
     const sel = d.diseaseId === diseaseId;
     return `<button type="button" class="dis-card${sel ? " selected" : ""}" data-disease="${d.diseaseId}">
       <span class="t"><b></b>${sel ? `<span class="check">${icon("check-11-white", 11)}</span>` : ""}</span><p></p></button>`;
-  }).join("") + `<button type="button" class="dis-card add" data-add-disease="1">${icon("plus-grey-20", 20)}<span>새 질병 추가</span></button>`;
+  }).join("");
 
   $view.innerHTML = `
     <section class="who">
@@ -92,7 +90,6 @@ async function recordDisease() {
   }
 }
 
-/* ---------------- 질병 이력 · 해결 처리 ---------------- */
 function renderHistory() {
   const open = allLogs.filter((l) => !l.resolved).sort((a, b) => (a.diseaseDate < b.diseaseDate ? 1 : -1));
   const done = allLogs.filter((l) => l.resolved).sort((a, b) => (a.clearDate < b.clearDate ? 1 : -1));
@@ -157,7 +154,6 @@ async function clearDisease(btn) {
   }
 }
 
-/* ---------------- AI 상태 진단 ---------------- */
 async function loadAiContext(plantId) {
   if (!aiCtx[plantId]) {
     const [waters, logs] = await Promise.all([API.waters(plantId), API.diseaseLogs(plantId)]);
@@ -271,7 +267,6 @@ async function askAi() {
   if (diag && aiState === "done") diag.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
-/* ---------------- 공통 ---------------- */
 async function render() {
   document.getElementById("title").textContent = TITLES[view];
   document.querySelectorAll(".subnav .seg").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
@@ -296,7 +291,6 @@ document.addEventListener("click", (e) => {
   if (pick) { pickedId = Number(pick.dataset.pick); renderRecord(); return; }
   const dis = t.closest("[data-disease]");
   if (dis) { diseaseId = Number(dis.dataset.disease); diseaseDate = document.getElementById("d-date").value || diseaseDate; renderRecord(); return; }
-  if (t.closest("[data-add-disease]")) { showToast("새 질병 추가는 곧 연결할 거예요"); return; }
   if (t.closest("#record-btn")) { recordDisease(); return; }
   if (t.closest("[data-go-ai]")) { view = "ai"; aiPlantId = pickedId; aiState = "idle"; history.replaceState(null, "", "#ai"); render(); return; }
 

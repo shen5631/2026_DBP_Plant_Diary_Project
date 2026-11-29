@@ -3,7 +3,6 @@
    (config.js, api.js 다음에 불러온다)
    ========================================================= */
 
-// ---------- 서버 데이터 불러오기 ----------
 // 내 식물 전체: 목록(GET /plants)에 상세(GET /plants/{id})의 종·위치 정보를 합친다
 async function loadGarden() {
   const list = await API.plants();
@@ -20,7 +19,6 @@ async function loadGarden() {
   });
 }
 
-// 로딩 / 오류 화면 (el 안에 그린다)
 function showLoading(el, text = "불러오는 중이에요…") {
   el.innerHTML = `<div class="card empty-note">${text}</div>`;
 }
@@ -30,7 +28,6 @@ function showError(el, err, retry) {
   if (retry) el.querySelector("[data-retry]").addEventListener("click", retry);
 }
 
-// ---------- 식물 값 계산 / 표시 ----------
 function avatarColor(plantId) { return AVATAR_COLORS[(plantId - 1) % AVATAR_COLORS.length]; }
 
 // 성장 단계 번호: 서버가 준 단계 이름이 있으면 그것을, 없으면 키운 일수로 정한다
@@ -72,23 +69,19 @@ function avgWaterGap(logs) {
   return Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length);
 }
 
-// ---------- 화면 조각 ----------
 // 성장 단계 번호로 그리는 일러스트 (성장 앨범 등)
 function plantImg(stageIdx, w, h, extra = "") {
   return `<span class="plant-img" style="width:${w}px;height:${h}px;${extra}"><img src="${STAGES[stageIdx].img}" alt="${STAGES[stageIdx].name}"></span>`;
 }
 
-// 식물의 현재 성장 이미지
 function plantImgOf(plant, w, h, extra = "") {
   return `<span class="plant-img" style="width:${w}px;height:${h}px;${extra}"><img src="${imgSrcOf(plant)}" alt="${plant.nickname}"></span>`;
 }
 
-// 아이콘 (assets/icons)
 function icon(name, size) {
   return `<img src="assets/icons/${name}.svg" width="${size}" height="${size}" alt="">`;
 }
 
-// 햇빛 단계 아이콘 이름
 function lightIcon(light) {
   return light === "양지" ? "sun-16" : light === "반양지" ? "half-16" : "moon-16";
 }
@@ -108,13 +101,11 @@ function plantPickerHtml(plants, selectedId) {
   }).join("");
 }
 
-// ---------- 하단 탭바 ----------
 const TABS = [
   { key: "garden",  label: "내 정원",   icon: "tab-garden", href: "index.html" },
   { key: "add",     label: "식물 등록", icon: "tab-add",    href: "plant-add.html" },
   { key: "care",    label: "관리 기록", icon: "tab-drop",   href: "care.html" },
   { key: "disease", label: "질병 관리", icon: "tab-heart",  href: "disease.html" },
-  { key: "stats",   label: "통계",      icon: "tab-chart",  href: "stats.html" },
 ];
 
 function renderTabbar() {
@@ -130,7 +121,6 @@ function renderTabbar() {
   }).join("");
 }
 
-// ---------- 토스트 / 확인 창 ----------
 let toastTimer;
 function showToast(message) {
   let el = document.getElementById("toast");
@@ -164,7 +154,22 @@ function confirmDialog({ title, text, okLabel = "확인", cancelLabel = "취소"
   });
 }
 
-// URL 쿼리에서 값 읽기
+// 일부 웹 서버(특히 Windows의 python http.server)는 .svg 를 image/svg+xml 이 아닌 형식으로 내려줘서
+// 브라우저가 이미지를 "깨진 그림"으로 보여준다. 그럴 때 파일 내용을 직접 읽어서 올바른 형식으로 다시 연결한다.
+async function repairSvg(img) {
+  if (img.dataset.svgFixed || !/\.svg(\?|#|$)/i.test(img.getAttribute("src") || "")) return;
+  img.dataset.svgFixed = "1";
+  try {
+    const res = await fetch(img.getAttribute("src"));
+    if (!res.ok) return;
+    img.src = URL.createObjectURL(new Blob([await res.text()], { type: "image/svg+xml" }));
+  } catch (e) { /* 파일이 없는 경우 등은 그대로 둔다 */ }
+}
+document.addEventListener("error", (e) => { if (e.target instanceof HTMLImageElement) repairSvg(e.target); }, true);
+window.addEventListener("load", () => {                     // 스크립트가 늦게 읽혀서 놓친 이미지도 다시 확인
+  document.querySelectorAll("img").forEach((img) => { if (img.complete && img.naturalWidth === 0) repairSvg(img); });
+});
+
 function getParam(name) { return new URLSearchParams(location.search).get(name); }
 
 document.addEventListener("DOMContentLoaded", renderTabbar);

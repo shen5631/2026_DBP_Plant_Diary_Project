@@ -1,7 +1,6 @@
 package com.mirim.backend.Entity;
 
 import jakarta.persistence.*;
-import org.springframework.data.repository.cdi.Eager;
 
 @Entity
 @Table(name = "disease")

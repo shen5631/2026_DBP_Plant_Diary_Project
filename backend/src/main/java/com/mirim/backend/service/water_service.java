@@ -5,6 +5,7 @@ import com.mirim.backend.DTO.WaterPostResponse_DTO;
 import com.mirim.backend.DTO.WaterResponse_DTO;
 import com.mirim.backend.DTO.post_water_DTO;
 import com.mirim.backend.exception.api_exception;
+import com.mirim.backend.repository.plant_repository;
 import com.mirim.backend.repository.water_repository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -20,20 +21,20 @@ public class water_service {
     private static final int MAX_LIMIT = 100000;
 
     private final water_repository water_repository;
+    private final plant_repository plant_repository;
 
-    public water_service(water_repository water_repository) {
+    public water_service(water_repository water_repository, plant_repository plant_repository) {
         this.water_repository = water_repository;
+        this.plant_repository = plant_repository;
     }
 
     // 4-1. 물주기 기록 (+ 과습 경고)
     @Transactional
     public WaterPostResponse_DTO post_water(int plantId, post_water_DTO req){
-        // 입력값 검증 (400)
         if (req == null || req.waterDate() == null) throw bad("물준 날짜를 입력해 주세요.");
         if (req.waterMl() == null || req.waterMl() < 1) throw bad("물 양은 1ml 이상으로 입력해 주세요.");
         if (req.waterDate().isAfter(LocalDate.now())) throw bad("물준 날짜는 오늘 이후일 수 없어요.");
 
-        // 식물 확인 (404)
         WaterInfoRow_DTO info = water_repository.select_water_info(plantId)
                 .orElseThrow(() -> new api_exception(HttpStatus.NOT_FOUND, "식물을 찾을 수 없습니다."));
 
@@ -51,7 +52,7 @@ public class water_service {
         boolean tooMuch = (long) req.waterMl() * 2 > (long) info.getWaterSize() * 3;   // 물 양 > 종의 물 양 × 1.5
 
         water_repository.insert_water(plantId, req);
-        Integer logId = water_repository.select_last_insert_id();
+        Integer logId = plant_repository.select_last_insert_id();
 
         String message = null;
         if (tooOften && tooMuch) message = "물을 너무 자주, 너무 많이 줬어요. 뿌리가 썩을 수 있어요.";

@@ -12,7 +12,7 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 import java.util.Optional;
 
-// 모든 쿼리는 @Query(nativeQuery)로 직접 작성한다 (save, findById 같은 자동 쿼리는 사용하지 않는다)
+
 public interface plant_repository extends JpaRepository<plant,Integer> {
 
     // 1-1. 식물 목록 (종, 위치, 현재 성장 이미지, 다음 단계, 다음 물주기)
@@ -91,20 +91,12 @@ public interface plant_repository extends JpaRepository<plant,Integer> {
             """, nativeQuery = true)
     void insert_plant(@Param("req") post_plant_DTO req);
 
-    // 방금 등록한 식물의 ID (nickname은 UNIQUE)
-    @Query(value = "SELECT plant_id FROM my_plant WHERE nickname = :nickname", nativeQuery = true)
-    Integer select_plant_id(@Param("nickname") String nickname);
-
-    // 닉네임 중복 확인
-    @Query(value = "SELECT COUNT(*) FROM my_plant WHERE nickname = :nickname", nativeQuery = true)
-    int count_nickname(@Param("nickname") String nickname);
+    // 방금 INSERT한 행의 ID (같은 트랜잭션 = 같은 DB 연결에서만 정확하다)
+    @Query(value = "SELECT CAST(LAST_INSERT_ID() AS SIGNED)", nativeQuery = true)
+    Integer select_last_insert_id();
 
     // 1-4. 식물 삭제 (water_log, disease_log, ai_log는 DB의 ON DELETE CASCADE로 함께 삭제)
     @Modifying
     @Query(value = "DELETE FROM my_plant WHERE plant_id = :plantId", nativeQuery = true)
     int delete_plant(@Param("plantId") int plantId);
-
-    // 1-5. 키운 일수 (식물이 없으면 null)
-    @Query(value = "SELECT DATEDIFF(CURDATE(), start_date) + 1 FROM my_plant WHERE plant_id = :plantId", nativeQuery = true)
-    Integer select_days_grown(@Param("plantId") int plantId);
 }

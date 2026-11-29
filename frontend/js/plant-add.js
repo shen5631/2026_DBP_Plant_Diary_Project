@@ -9,7 +9,6 @@ let current = null;                         // 지금 보여주는 종 (AI로 �
 let selectedLocationId = null;              // 직접 입력에서 고른 위치
 let searchSeq = 0;                          // 검색이 겹칠 때 마지막 검색만 반영하려고 쓰는 번호
 
-// ---------------- 탭 전환 ----------------
 function showTab(tab) {
   document.querySelectorAll(".seg").forEach((b) => {
     const on = b.dataset.tab === tab;
@@ -22,7 +21,6 @@ function showTab(tab) {
   $("view-manual").style.display = tab === "manual" ? "flex" : "none";
 }
 
-// ---------------- AI로 찾기 ----------------
 function setFlow(s1, s2, s3 = "확인 후 저장") {
   const arrow = `<img src="assets/icons/chev.svg" width="14" height="14" alt="">`;
   $("flow").innerHTML =
@@ -197,7 +195,6 @@ $("chips").addEventListener("click", (e) => {
   search();
 });
 
-// ---------------- 직접 입력 ----------------
 function fillSpeciesSelect(selectedId) {
   const sel = $("f-species");
   sel.innerHTML = "";
@@ -226,7 +223,6 @@ function renderLocations() {
     b.appendChild(document.createTextNode(`${l.locationName} · ${l.lightLocation}`));
     box.appendChild(b);
   });
-  box.insertAdjacentHTML("beforeend", `<button type="button" class="chip loc-chip add" data-add="1"><img src="assets/icons/plus-dash-14.svg" width="14" height="14" alt="">위치 추가</button>`);
 }
 
 function renderTip() {
@@ -240,46 +236,7 @@ function renderTip() {
     `${sp.plantName}의 최소 햇빛은 ${sp.sunlight}예요. ${loc.locationName}(${loc.lightLocation})${ok ? "이면 딱 맞아요!" : "에서는 빛이 부족할 수 있어요."}`;
 }
 
-// 위치 추가: 이름과 햇빛을 입력받는 작은 창
-function addLocationDialog() {
-  return new Promise((resolve) => {
-    let light = "반양지";
-    const back = document.createElement("div");
-    back.className = "dialog-back";
-    back.innerHTML = `<div class="dialog" role="dialog" aria-modal="true">
-      <h3>새 위치 추가</h3>
-      <div class="field" style="margin-top:12px"><label for="nl-name">위치 이름</label><input id="nl-name" type="text" maxlength="50" placeholder="예: 작업실 책상"></div>
-      <div class="choice" style="display:flex;gap:8px;margin-top:12px"></div>
-      <div class="actions"><button class="btn paper" data-act="cancel" style="border:1.5px solid var(--ink-line)">취소</button><button class="btn" data-act="ok">추가</button></div></div>`;
-    const choice = back.querySelector(".choice");
-    const paint = () => { choice.innerHTML = ["양지", "반양지", "음지"].map((l) => `<button type="button" class="chip${l === light ? " selected" : ""}" data-light="${l}" style="cursor:pointer;${l === light ? "border-color:var(--ink-main);color:var(--ink-main)" : ""}">${l}</button>`).join(""); };
-    paint();
-    back.addEventListener("click", (e) => {
-      const l = e.target.closest("[data-light]");
-      if (l) { light = l.dataset.light; paint(); return; }
-      const act = e.target.dataset.act;
-      if (act === "ok") { back.remove(); resolve({ locationName: back.querySelector("#nl-name").value.trim(), lightLocation: light }); }
-      else if (act === "cancel" || e.target === back) { back.remove(); resolve(null); }
-    });
-    document.body.appendChild(back);
-    back.querySelector("#nl-name").focus();
-  });
-}
-
-$("locations").addEventListener("click", async (e) => {
-  if (e.target.closest("[data-add]")) {
-    const v = await addLocationDialog();
-    if (!v) return;
-    if (!v.locationName) return showToast("위치 이름을 입력해 주세요");
-    try {
-      const r = await API.addLocation(v);
-      locations = await API.locations();
-      selectedLocationId = r.locationId;
-      renderLocations(); renderTip();
-      showToast(`${v.locationName}을(를) 추가했어요`);
-    } catch (err) { showToast(err.message); }
-    return;
-  }
+$("locations").addEventListener("click", (e) => {
   const chip = e.target.closest(".loc-chip[data-id]");
   if (!chip) return;
   selectedLocationId = Number(chip.dataset.id);
@@ -312,7 +269,6 @@ $("submit-btn").addEventListener("click", async () => {
   }
 });
 
-// ---------------- 시작 ----------------
 async function init() {
   document.querySelectorAll(".seg").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
   $("f-start").value = todayStr();

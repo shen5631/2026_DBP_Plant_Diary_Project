@@ -13,7 +13,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
-// 모든 쿼리는 @Query(nativeQuery)로 직접 작성한다 (save, findById 같은 자동 쿼리는 사용하지 않는다)
+
 public interface water_repository extends JpaRepository<water,Integer> {
 
     // 식물 + 종 정보 (식물 존재 확인, 시작일, 종의 물 주기·물 양)
@@ -43,10 +43,6 @@ public interface water_repository extends JpaRepository<water,Integer> {
             VALUES (:plantId, :#{#req.waterDate()}, :#{#req.waterMl()})
             """, nativeQuery = true)
     void insert_water(@Param("plantId") int plantId, @Param("req") post_water_DTO req);
-
-    // 방금 INSERT한 행의 log_id (같은 트랜잭션 = 같은 DB 연결에서만 정확하다)
-    @Query(value = "SELECT CAST(LAST_INSERT_ID() AS SIGNED)", nativeQuery = true)
-    Integer select_last_insert_id();
 
     // 4-2. 물주기 이력 (최신 날짜 순, limit만큼만)
     @Query(value = """

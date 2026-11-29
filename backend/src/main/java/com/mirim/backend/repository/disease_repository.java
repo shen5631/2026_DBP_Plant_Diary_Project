@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
 
-// 모든 쿼리는 @Query(nativeQuery)로 직접 작성한다 (save, findById 같은 자동 쿼리는 사용하지 않는다)
+
 public interface disease_repository extends JpaRepository<disease, Integer> {
 
     // 5-1. 질병 목록 (질병 선택 화면에 이름과 증상 설명을 보여준다)

@@ -3,7 +3,6 @@ package com.mirim.backend.Entity;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "water_log")

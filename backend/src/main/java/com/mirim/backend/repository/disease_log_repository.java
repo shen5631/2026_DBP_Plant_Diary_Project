@@ -12,16 +12,12 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
-// 모든 쿼리는 @Query(nativeQuery)로 직접 작성한다 (save, findById 같은 자동 쿼리는 사용하지 않는다)
+
 public interface disease_log_repository extends JpaRepository<disease_log, Integer> {
 
     // 식물의 키우기 시작일 (식물이 없으면 null)
     @Query(value = "SELECT DATE_FORMAT(start_date, '%Y-%m-%d') FROM my_plant WHERE plant_id = :plantId", nativeQuery = true)
     String select_plant_start_date(@Param("plantId") int plantId);
-
-    // 질병이 존재하는지 확인
-    @Query(value = "SELECT COUNT(*) FROM disease WHERE disease_id = :diseaseId", nativeQuery = true)
-    int count_disease(@Param("diseaseId") int diseaseId);
 
     // 같은 식물에 같은 질병이 아직 해결되지 않은 채로 있는지 확인 (중복 등록 방지)
     @Query(value = """
@@ -37,10 +33,6 @@ public interface disease_log_repository extends JpaRepository<disease_log, Integ
             VALUES (:plantId, :#{#req.diseaseId()}, :#{#req.diseaseDate()})
             """, nativeQuery = true)
     void insert_disease_log(@Param("plantId") int plantId, @Param("req") post_disease_log_DTO req);
-
-    // 방금 INSERT한 행의 disease_log_id (같은 트랜잭션 = 같은 DB 연결에서만 정확하다)
-    @Query(value = "SELECT CAST(LAST_INSERT_ID() AS SIGNED)", nativeQuery = true)
-    Integer select_last_insert_id();
 
     // 5-3. 질병 이력 (진행 중인 질병이 먼저, 그 안에서는 최신 발생일 순)
     @Query(value = """

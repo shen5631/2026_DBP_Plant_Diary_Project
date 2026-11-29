@@ -26,7 +26,6 @@ public class water_controller {
         this.water_service = water_service;
     }
 
-    // 4-1. 물주기 기록
     @PostMapping("")
     public ResponseEntity<WaterPostResponse_DTO> post_water(@PathVariable int plantId,
                                                             @RequestBody post_water_DTO req){

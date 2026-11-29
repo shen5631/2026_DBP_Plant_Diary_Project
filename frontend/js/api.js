@@ -37,30 +37,24 @@ async function api(method, path, body) {
   return data;
 }
 
-// 엔드포인트별 함수 (API 명세서 번호)
+// 엔드포인트별 함수
 const API = {
-  // 1. 내 식물
   plants:        ()           => api("GET", "/plants"),
   plant:         (id)         => api("GET", `/plants/${id}`),
   addPlant:      (body)       => api("POST", "/plants", body),
   deletePlant:   (id)         => api("DELETE", `/plants/${id}`),
   growth:        (id)         => api("GET", `/plants/${id}/growth`),
-  // 2. 식물 종
   species:       (keyword)    => api("GET", "/species" + (keyword ? `?keyword=${encodeURIComponent(keyword)}` : "")),
   aiLookup:      (plantName)  => api("POST", "/species/ai-lookup", { plantName }),
   addSpecies:    (body)       => api("POST", "/species", body),
-  // 3. 위치
+  // 3. 위치 (DB에 미리 넣어 둔 기본 장소만 쓴다)
   locations:     ()           => api("GET", "/locations"),
-  addLocation:   (body)       => api("POST", "/locations", body),
-  // 4. 물주기
   addWater:      (id, body)   => api("POST", `/plants/${id}/waters`, body),
   waters:        (id, limit)  => api("GET", `/plants/${id}/waters` + (limit ? `?limit=${limit}` : "")),
-  // 5. 질병
   diseases:      ()           => api("GET", "/diseases"),
   addDiseaseLog: (id, body)   => api("POST", `/plants/${id}/diseases`, body),
   diseaseLogs:   (id)         => api("GET", `/plants/${id}/diseases`),
   clearDisease:  (logId, body) => api("PATCH", `/disease-logs/${logId}/clear`, body),
-  // 6. AI 진단
   diagnose:      (id, userText) => api("POST", `/plants/${id}/ai-diagnosis`, { userText }),
   diagnoses:     (id)         => api("GET", `/plants/${id}/ai-diagnosis`),
 };
